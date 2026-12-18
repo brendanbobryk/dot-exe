@@ -1,0 +1,44 @@
+# Unity generates these locally.
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Mm]emoryCaptures/
+/[Rr]ecordings/
+/Assets/Plugins/Editor/JetBrains*
+/*.app/
+sysinfo.txt
+
+# Editors, generated solutions and local build output.
+.DS_Store
+Thumbs.db
+.idea/
+.vs/
+.vscode/
+/*.csproj
+/*.sln
+/*.slnx
+*.user
+*.userprefs
+*.suo
+*.tmp
+bin/
+obj/
+
+# Xcode exports and local signing material.
+/iOS/
+/Xcode/
+DerivedData/
+xcuserdata/
+*.xcarchive/
+*.ipa
+*.dSYM/
+*.p12
+*.cer
+*.mobileprovision
+*.provisionprofile
+*.p8
+.env
