@@ -29,10 +29,10 @@ namespace DotExe
         public readonly float X, Y;
         public float DestroyedAt = -1;
         public bool Alive => DestroyedAt < 0;
-        public Drone(int x)
+        public Drone(int x, int y)
         {
             X = x;
-            Y = Course.Roofs[Course.RoofAt(x)].Height + 20;
+            Y = y;
         }
     }
 
@@ -42,8 +42,25 @@ namespace DotExe
         public const float Tick = 1f / TicksPerSecond;
         public const int MaxHealth = 3;
         public Phase Phase { get; private set; } = Phase.Ready;
-        public Runner Player { get; } = new Runner();
-        public Drone[] Drones { get; } = Array.ConvertAll(Course.DroneSpawns, x => new Drone(x));
+        public Course Level { get; }
+        public Runner Player { get; }
+        public Drone[] Drones { get; }
+        public bool InFoundry => Level == Course.Foundry;
+        public float Progress => InFoundry
+            ? Player.Y / Level.FinishHeight
+            : (Player.X - Course.Start) / (Level.Finish - Course.Start);
+
+        public Run(Course course = null)
+        {
+            Level = course ?? Course.Relay;
+            Player = new Runner(Level);
+            Drones = Array.ConvertAll(Level.DroneSpawns, x =>
+            {
+                var floor = Array.Find(Level.Roofs, roof => roof.ContainsX(x));
+                return new Drone(x, floor.Height + 20);
+            });
+        }
+
         public int Health { get; private set; } = MaxHealth;
         public int Ticks { get; private set; }
         public float Seconds => Ticks * Tick;
@@ -78,6 +95,7 @@ namespace DotExe
             if (Player.Grounded) lastFloor = (int)Player.Y;
             float target = Math.Max(lastFloor, Player.Y - 24);
             if (Player.OnWall) target = Player.Y;
+            else if (InFoundry && Player.Y < lastFloor) target = Player.Y;
             CameraHeight += (target - CameraHeight) * 0.065f;
 
             cooldown -= Tick;
@@ -99,7 +117,7 @@ namespace DotExe
                 Phase = Phase.Crashed;
                 result |= Cue.Crash;
             }
-            else if (Player.X >= Course.Finish)
+            else if (Player.X >= Level.Finish && Player.Y >= Level.FinishHeight)
             {
                 Phase = Phase.Finished;
                 result |= Cue.Finish;
@@ -159,8 +177,7 @@ namespace DotExe
             ShotX += vx * Tick;
             ShotY += vy * Tick;
             shotTime -= Tick;
-            int roof = Course.RoofAt(ShotX);
-            if (roof >= 0 && ShotY < Course.Roofs[roof].Height)
+            if (Level.IsSolid(ShotX, ShotY))
             {
                 shotTime = 0;
                 return Cue.None;

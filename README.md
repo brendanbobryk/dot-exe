@@ -4,11 +4,17 @@ A precision platformer for iPhone. Run across a neon skyline, scale walls, and c
 
 ![DOT EXE. The runner starts beneath the setting sun in Rooftop Relay.](Docs/rooftop-relay.png)
 
-**First prototype · Rooftop Relay**
+**Movement prototype · Rooftop Relay and Foundry**
 
 Unity 6.3 LTS · C# · Landscape · Single player · Offline
 
-The first course has 18 rooftops, eight drones, and a local personal best. The image above is an offline render from the game's drawing code. Unity Editor import and physical iPhone playtesting are still pending.
+**Rooftop Relay** is the introduction. Cross 18 rooftops, dodge or destroy eight drones, and find the fastest line to the exit.
+
+**Foundry** is an optional movement trial. Climb 440 pixels through a steelworks, changing direction at each catwalk. Run up to a diagonal arrow and press Jump to launch away. At the last shaft, kick left, then jump from the inner wall to reach the roof.
+
+![The ninja runs up the east wall of the Foundry toward a diagonal jump marker.](Docs/foundry.png)
+
+Both previews use the game's drawing code outside Unity. The first version of Rooftop Relay ran in the Windows Editor. This revision still needs an Editor playtest and physical iPhone testing.
 
 ## Play in Unity
 
@@ -20,6 +26,7 @@ The first course has 18 rooftops, eight drones, and a local personal best. The i
 | Action | Touch | Keyboard |
 | --- | --- | --- |
 | Start, resume or retry | Tap the prompt | Space or Enter |
+| Switch courses on the title, pause or results screen | Tap the other course name | Tab |
 | Reverse direction | Turn | A or ← |
 | Jump or kick off a wall | Jump | Space or ↑ |
 | Slash up close or throw ahead | Tap Strike | J |
@@ -27,7 +34,9 @@ The first course has 18 rooftops, eight drones, and a local personal best. The i
 | Pause | Pause icon | P or Esc |
 | Restart immediately | Pause, then Restart | R |
 
-Running into a wall spends stamina to climb. Jumping into one gives a short hold. Press Jump again to kick away or wait to climb. A drone hit costs one of three health points. Falling between roofs ends the run.
+Running into a wall triggers a short hop, then a climb that spends stamina. Jumping into one gives a brief hold. Press Jump again to kick away or wait to climb. A drone hit costs one of three health points. A lower catwalk can save a mistimed jump in Foundry.
+
+Both courses save independent local best times. The faster Rooftop Relay uses a new record slot so earlier times stay intact.
 
 ## Test on an iPhone
 
@@ -35,7 +44,7 @@ On a Mac with Xcode installed, open **File → Build Profiles** in Unity. Switch
 
 A free [Apple Account](https://developer.apple.com/support/compare-memberships/) supports local device testing with periodic re-signing. TestFlight and App Store distribution require a separate developer membership.
 
-## Verify the route
+## Verify both routes
 
 With the [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0), run this from the repository root.
 
@@ -43,7 +52,7 @@ With the [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0), run thi
 dotnet run --project Tests/RelayChecks.csproj --configuration Release
 ```
 
-The checks replay ordinary jump and attack inputs through the same C# simulation as the game. The reference route finishes in **25.75 seconds** with eight drone kills and full health. Other checks cover simultaneous inputs, missed jumps, assisted aim, damage, pause, retry, and sprite bounds at two screen widths.
+The checks replay ordinary jump and attack inputs through the same C# simulation as the game. The reference runs finish Rooftop Relay in **23.20 seconds** with eight drone kills and full health, and Foundry in **14.475 seconds** with four wall jumps. Checks also cover foot placement, stamina recovery, solid ceilings, simultaneous inputs, assisted aim and sprite bounds at two screen widths.
 
 ## Explore the code
 
@@ -51,4 +60,4 @@ The checks replay ordinary jump and attack inputs through the same C# simulation
 - [Core](Assets/DotExe/Core) defines the course, movement, combat, and run state.
 - [Art](Assets/DotExe/Art) draws the scene and HUD and generates short sound cues. [Sprite sheets](Assets/DotExe/Resources/Art) contain the original pixel art.
 - [Runtime](Assets/DotExe/Runtime) connects the simulation to Unity input, pooled sprites, audio, and local storage.
-- [Route](Tests/Route.cs) records the input positions used to check every gap.
+- [Rooftop Relay](Tests/Route.cs) and [Foundry](Tests/FoundryRoute.cs) each have a replay that uses ordinary player inputs.

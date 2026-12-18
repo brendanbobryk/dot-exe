@@ -17,44 +17,67 @@ namespace DotExe
         public void Draw(Run run, Layout layout, float seconds, int bestTicks, Aim aim)
         {
             width = layout.Width;
-            cameraX = Round(run.Player.X) - width * 30 / 100;
-            baseline = 194 + Round(run.CameraHeight);
-            screen.Blit(Sheet.Sky, 0, 0, 0, 0, 640, 270);
-            int scroll = -(Round(run.Player.X - Course.Start) / 5 % 640);
-            if (scroll > 0) scroll -= 640;
-            const uint dusk = 0xdddeffff;
-            screen.Blit(Sheet.City, scroll, 0, 0, 0, 640, 270, dusk);
-            if (scroll + 640 < width) screen.Blit(Sheet.City, scroll + 640, 0, 0, 0, 640, 270, dusk);
-            DrawRoofs();
+            float x = run.Player.X;
+            if (run.InFoundry)
+            {
+                // Keep both sides of each shaft in view, including during a reversal.
+                float offset = Math.Min(0.65f, 0.30f + (x - Course.Start) * 0.00075f);
+                cameraX = Round(x - width * offset);
+                baseline = 186 + Round(run.CameraHeight);
+                Background(Sheet.Foundry, Sheet.Works, x, 0xffffffff, 0xffffffff);
+                DrawRoofs(run.Level, Sheet.Girders, run.Phase == Phase.Ready);
+                DrawFoundrySigns(run.Phase == Phase.Ready);
+            }
+            else
+            {
+                cameraX = Round(x) - width * 30 / 100;
+                baseline = 194 + Round(run.CameraHeight);
+                Background(Sheet.Sky, Sheet.City, x, 0xdec8e2ff, 0xc7c8edff);
+                DrawRoofs(run.Level, Sheet.Rooftops, false);
+            }
             DrawDrones(run, seconds);
             DrawRunner(run, seconds, aim);
             hud.Draw(run, layout, bestTicks, aim.Active);
         }
 
-        private void DrawRoofs()
+        private void Background(Sheet sky, Sheet city, float x, uint skyTint, uint cityTint)
         {
-            for (int i = 0; i < Course.Roofs.Length; i++)
+            screen.Blit(sky, 0, 0, 0, 0, 640, 270, skyTint);
+            int scroll = -(Round(x - Course.Start) / 5 % 640);
+            if (scroll > 0) scroll -= 640;
+            screen.Blit(city, scroll, 0, 0, 0, 640, 270, cityTint);
+            if (scroll + 640 < width) screen.Blit(city, scroll + 640, 0, 0, 0, 640, 270, cityTint);
+        }
+
+        private void DrawRoofs(Course level, Sheet tiles, bool groundOnly)
+        {
+            for (int i = 0; i < level.Roofs.Length; i++)
             {
-                Roof roof = Course.Roofs[i];
+                Roof roof = level.Roofs[i];
+                if (groundOnly && roof.Height > 0) continue;
                 int top = baseline - roof.Height;
                 int left = roof.Left - cameraX;
                 int right = roof.Right - cameraX;
-                if (left > width || right < 0) continue;
+                int bottom = roof.Bottom == int.MinValue ? int.MaxValue : baseline - roof.Bottom;
+                if (left > width || right < 0 || bottom < 0 || top > Layout.Height + 96) continue;
                 int col = 0;
                 for (int x = left; x < right; x += 32, col++)
                 {
                     if (x < -32 || x > width) continue;
-                    for (int y = top, row = 0; y < Layout.Height; y += 32, row++)
+                    for (int y = top, row = 0; y < Math.Min(bottom, Layout.Height); y += 32, row++)
                     {
+                        if (y <= -32) continue;
                         int tile = col == 0 ? 0 : x == right - 32 ? 4 : 1 + (col + i + row * 2) % 3;
-                        screen.Blit(Sheet.Rooftops, x, y, tile * 32, row == 0 ? 0 : (1 + row % 2) * 32, 32, 32);
+                        int strip = row == 0 ? 0 : tiles == Sheet.Rooftops ? 1 + row % 2 : y + 32 == bottom ? 2 : 1;
+                        screen.Blit(tiles, x, y, tile * 32, strip * 32, 32, 32);
                     }
                 }
-                if (i == Course.Roofs.Length - 1)
+                if (i == level.Roofs.Length - 1)
                 {
-                    screen.Blit(Sheet.Rooftops, Course.Finish - cameraX - 48, top - 96, 160, 0, 96, 96);
+                    screen.Blit(tiles, level.Finish - cameraX - 48, top - 96, 160, 0, 96, 96);
                     continue;
                 }
+                if (tiles != Sheet.Rooftops) continue;
                 if (i == 0)
                 {
                     Prop(left + 116, top, 0);
@@ -62,7 +85,7 @@ namespace DotExe
                     Prop(left + 260, top, 4);
                 }
                 else if (i % 2 == 1) Prop(left + 12, top, i / 2 % 4);
-                var next = Course.Roofs[i + 1];
+                var next = level.Roofs[i + 1];
                 if (roof.Right == next.Left && next.Height > roof.Height)
                     Prop(right - 40, top, 5);
                 else if (next.Left > roof.Right && (i == 1 || i % 3 == 2))
@@ -70,9 +93,30 @@ namespace DotExe
             }
         }
 
-        private void Prop(int x, int top, int index)
-        {
+        private void Prop(int x, int top, int index) =>
             screen.Blit(Sheet.Rooftops, x, top - 32, index * 32, 96, 32, 32);
+
+        private void DrawFoundrySigns(bool groundOnly)
+        {
+            void Sign(int x, int floor, int tile, bool flip = false) =>
+                screen.Blit(Sheet.Girders, x - cameraX, baseline - floor - 32, tile * 32, 96, 32, 32,
+                    0xffffffff, flip);
+            Sign(-36, 0, 0);
+            Sign(-12, 0, 2);
+            Sign(121, 0, 4);
+            Sign(246, 0, 1);
+            Sign(465, 0, 5);
+            if (groundOnly) return;
+            Sign(520, 68, 6);
+            Sign(277, 128, 4, true);
+            Sign(138, 128, 2);
+            Sign(63, 128, 5);
+            Sign(8, 196, 6, true);
+            Sign(248, 256, 4);
+            Sign(465, 256, 5);
+            Sign(520, 316, 6);
+            Sign(400, 364, 6, true);
+            Sign(552, 440, 7);
         }
 
         private void DrawDrones(Run run, float seconds)
@@ -102,36 +146,8 @@ namespace DotExe
             Runner player = run.Player;
             int x = Round(player.X) - cameraX;
             int top = baseline - Round(player.Y) - 32;
-            int row = 1, frame = 5;
-            bool flip = player.Direction < 0;
+            Ninja.Draw(screen, run, x, top + 32);
             float afterHit = run.Seconds - run.HitTime;
-            if (afterHit < 0.14f) frame = 6;
-            else if (run.Pose != ActionPose.None)
-            {
-                frame = run.Pose == ActionPose.Throw ? 4 : 7;
-                flip = run.AttackDirection < 0;
-            }
-            else if (player.OnWall) frame = player.Sticking ? 3 : 2;
-            else if (!player.Grounded) frame = player.VelocityY > 0 ? 0 : 1;
-            else if (run.Phase != Phase.Ready && run.Phase != Phase.Finished)
-            {
-                row = 0;
-                frame = (int)(seconds * 16) % 8;
-            }
-
-            screen.Blit(Sheet.Interface, x - 24, top - 4, 208, 96, 48, 48, 0x31fff9ff);
-            if (row == 0)
-            {
-                for (int j = 0; j < 3; j++)
-                {
-                    int age = (int)(seconds * 120 + j * 11) % 31;
-                    int px = x - player.Direction * (age + 3);
-                    screen.Blit(Sheet.Interface, px, top + 30 - age / 6, 255, 0, 1, 1,
-                        0x5efffbc6, false, 1 + j * 2, 1);
-                }
-            }
-            uint color = afterHit < 0.85f && (int)(seconds * 12) % 2 == 0 ? 0xffffff77 : 0xffffffff;
-            Actor(x, top, row, frame, flip, color);
             if (afterHit < 0.2f) Actor(x, top, 3, (int)(afterHit * 20) + 1);
             if (aim.Active)
             {

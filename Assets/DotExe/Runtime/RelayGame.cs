@@ -5,7 +5,8 @@ namespace DotExe
 {
     public sealed class RelayGame : MonoBehaviour
     {
-        private const string BestKey = "RooftopRelay.v1.bestTicks";
+        // Keep the original pace's records intact. The new pace has a separate local best.
+        private string BestKey => run.InFoundry ? "Foundry.v1.bestTicks" : "RooftopRelay.v2.bestTicks";
         private readonly RelayInput input = new RelayInput();
         private Run run = new Run();
         private Stage stage;
@@ -36,9 +37,15 @@ namespace DotExe
         {
             display.Resize();
             input.Poll(display, run.Phase);
-            if (input.Restart || (input.Confirm && (run.Phase == Phase.Finished || run.Phase == Phase.Crashed)))
+            if (input.SwitchCourse)
             {
-                run = new Run();
+                run = new Run(run.InFoundry ? Course.Relay : Course.Foundry);
+                best = PlayerPrefs.GetInt(BestKey, 0);
+                input.Clear();
+            }
+            else if (input.Restart || (input.Confirm && (run.Phase == Phase.Finished || run.Phase == Phase.Crashed)))
+            {
+                run = new Run(run.Level);
                 Begin();
             }
             else if (run.Phase == Phase.Running)

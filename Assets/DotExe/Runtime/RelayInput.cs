@@ -16,13 +16,14 @@ namespace DotExe
         private bool turn, jump, strike;
 
         public bool Confirm { get; private set; }
+        public bool SwitchCourse { get; private set; }
         public bool Pause { get; private set; }
         public bool Restart { get; private set; }
         public Aim Aim => new Aim { Active = aimingId != NoPointer, X = direction.x, Y = -direction.y };
 
         public void Poll(SpriteDisplay screen, Phase phase)
         {
-            Confirm = Pause = Restart = false;
+            Confirm = Pause = Restart = SwitchCourse = false;
             var keyboard = Keyboard.current;
             if (keyboard != null)
             {
@@ -30,6 +31,7 @@ namespace DotExe
                 turn |= keyboard.aKey.wasPressedThisFrame || keyboard.leftArrowKey.wasPressedThisFrame;
                 strike |= keyboard.jKey.wasPressedThisFrame;
                 Pause = keyboard.escapeKey.wasPressedThisFrame || keyboard.pKey.wasPressedThisFrame;
+                SwitchCourse = phase != Phase.Running && keyboard.tabKey.wasPressedThisFrame;
                 Restart = keyboard.rKey.wasPressedThisFrame;
                 Confirm = keyboard.enterKey.wasPressedThisFrame || jump;
             }
@@ -51,6 +53,13 @@ namespace DotExe
 
         private void Press(int id, Vector2 point, Layout view, Phase phase)
         {
+            if (phase != Phase.Running &&
+                Mathf.Abs(point.x - view.CourseButtonX(phase)) <= 67 &&
+                Mathf.Abs(point.y - view.CourseButtonY(phase)) <= 14)
+            {
+                SwitchCourse = true;
+                return;
+            }
             if (phase == Phase.Paused)
             {
                 if (Mathf.Abs(point.x - view.Center) <= 60 && Mathf.Abs(point.y - 207) < 18) Restart = true;

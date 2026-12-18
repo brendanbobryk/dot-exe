@@ -20,9 +20,10 @@ namespace DotExe
                 int brand = view.Width * 32 / 100;
                 canvas.Blit(Sheet.Interface, brand - 127, 42, 0, 20, 248, 47);
                 Banner(brand, 105, 151, 18, Ink);
-                Text(brand - 61, 102, "01", Cyan);
-                Text(brand - 42, 102, "/  ROOFTOP RELAY", White);
-                StartButton(center, view.Bottom - 36, "START RUN");
+                Text(brand - 61, 102, run.InFoundry ? "02" : "01", run.InFoundry ? 0xffbc74ff : Cyan);
+                Text(brand - 42, 102, run.InFoundry ? "/  FOUNDRY TRIAL" : "/  ROOFTOP RELAY", White);
+                StartButton(center - 72, view.ButtonY, "START RUN");
+                CourseButton(run, view);
                 if (bestTicks > 0) Best(center, view.Bottom - 10, bestTicks);
                 return;
             }
@@ -43,8 +44,8 @@ namespace DotExe
             if (run.Phase == Phase.Paused)
             {
                 Title(center, 74, "PAUSED", White);
-                Centered(center, 111, "TAP STRIKE TO SLASH OR THROW", White);
-                Centered(center, 126, "DRAG TO AIM  /  RELEASE TO THROW", Cyan);
+                Centered(center, 111, run.InFoundry ? "CLIMB TO THE DIAGONAL ARROW" : "TAP STRIKE TO SLASH OR THROW", White);
+                Centered(center, 126, run.InFoundry ? "JUMP TO KICK OFF THE WALL" : "DRAG TO AIM  /  RELEASE TO THROW", Cyan);
                 StartButton(center, 167, "RESUME");
                 Banner(center, 207, 100, 23, Ink);
                 Centered(center, 204, "RESTART", White);
@@ -58,6 +59,18 @@ namespace DotExe
                 else Centered(center, 121, run.Health == 0 ? "STRIKE BEFORE CONTACT" : "JUMP AT THE EDGE", White);
                 StartButton(center, 165, won ? "RUN AGAIN" : "RETRY");
             }
+            CourseButton(run, view);
+        }
+
+        private void CourseButton(Run run, Layout view)
+        {
+            int x = view.CourseButtonX(run.Phase);
+            int y = view.CourseButtonY(run.Phase);
+            uint tint = run.InFoundry ? Cyan : 0xffbc74ff;
+            Banner(x, y, 132, 28, Ink);
+            Banner(x, y - 1, 130, 26, tint);
+            Banner(x, y - 1, 128, 24, Ink);
+            Centered(x, y - 4, run.InFoundry ? "01  ROOFTOPS  >" : "02  FOUNDRY  >", tint);
         }
 
         private void Status(Run run, Layout view)
@@ -72,7 +85,7 @@ namespace DotExe
             Box(x + 22, 28, (int)(61 * run.Player.Stamina), 4, Cyan);
             Banner(view.Center, 23, 118, 26, 0x0b0c24e8);
             Time(view.Center - 41, 16, run.Ticks, 2);
-            float progress = (run.Player.X - Course.Start) / (Course.Finish - Course.Start);
+            float progress = run.Progress;
             Box(view.Center - 51, 35, 102, 2, 0x394674ff);
             Box(view.Center - 51, 35, Math.Min(102, (int)(102 * progress)), 2, Cyan);
         }

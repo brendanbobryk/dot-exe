@@ -1,15 +1,16 @@
 namespace DotExe
 {
-    // A reproducible run for tests and capture. Each mark is one button press.
+    // A reproducible Rooftop Relay run. Each mark is one button press.
     public static class Route
     {
         private static readonly int[] JumpAt =
         {
-            202, 368, 568, 733, 944, 1436, 1624, 1768,
-            1976, 2140, 2264, 2424, 2600, 2752, 2929
+            // Jump into the first wall, then let the runner approach the next two automatically.
+            198, 355, 720, 930, 1415, 1610, 1754,
+            1968, 2124, 2258, 2412, 2584, 2734
         };
 
-        private static readonly int[] ThrowAt = { 480, 848, 1190, 1545, 1888, 2328, 2535, 2854 };
+        private static readonly int[] ThrowAt = { 480, 850, 1204, 1536, 1900, 2328, 2535, 2854 };
 
         public static Controls Input(Run run)
         {
