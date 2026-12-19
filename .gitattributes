@@ -1,0 +1,12 @@
+* text=auto eol=lf
+*.cs text
+*.unity text
+*.prefab text
+*.meta text
+*.asmdef text
+*.png binary
+*.jpg binary
+*.wav binary
+*.ogg binary
+*.mp4 binary
+*.gif binary

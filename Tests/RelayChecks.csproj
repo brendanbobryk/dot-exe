@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../Assets/DotExe/Core/*.cs" />
+    <Compile Include="../Assets/DotExe/Art/*.cs" />
+    <None Include="../Assets/DotExe/Resources/Art/*.png" Link="Art/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>
