@@ -1,0 +1,41 @@
+# DOT EXE 🥷⏱️
+
+Race across rooftops, dodge sentries, and breach the firewall in this pixel art platformer for iPhone!\
+This project is a speedrunning game built with Unity and C#. Is it faster to fight for a shield or jump over a laser?
+
+![The Ninja blocks a laser, clears a gap, and slides under a shutter in Firewall](Docs/firewall.gif)
+
+## Features
+
+- Race through Rooftop Relay, Foundry, and Firewall
+- Play as the Ninja, Spellcaster, or Ranger
+- Slide under shutters, kick off walls, and pull yourself onto ledges
+- Break crates or defeat sentries to pick up Shield.exe
+- Unlock a light trail and an alternate ability for each class
+- Track personal bests down to the millisecond
+- Race a ghost of your best run or compare checkpoint times on their own
+
+![The Ninja, Spellcaster, and Ranger sprint side by side at sunset](Docs/classes.gif)
+
+[Class animations](Docs/classes.md) · [Development milestones](Docs/milestones.md)
+
+## Technologies Used
+
+- Unity 6.3 LTS
+- C#
+- Unity Input System
+- Custom pixel art and sound effects
+
+## How to Run
+
+```sh
+git clone https://github.com/brendanbobryk/dot-exe.git
+cd dot-exe
+dotnet run --project SplitComparison
+```
+
+With the [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0), this runs a standalone C# comparison of [two routes through Firewall](Docs/firewall.md). The game is in private development.
+
+## License
+
+© 2026 Brendan Bobryk. All rights reserved. See the [copyright notice](LICENSE).

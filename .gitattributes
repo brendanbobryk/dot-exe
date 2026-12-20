@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.cs text linguist-language=csharp
+*.gif binary
+*.png binary
