@@ -26,15 +26,17 @@ This project is a speedrunning game built with Unity and C#. Is it faster to fig
 - Unity Input System
 - Custom pixel art and sound effects
 
-## How to Run
+## C# Example – Comparing Speedrun Times
+
+In [two recorded runs through Firewall](Docs/firewall.md), the combat route finished **0.725 seconds** ahead of the dodge route. This [C# console app](SplitComparison/Program.cs) prints the time difference at each checkpoint so you can see where the lead grew.
+
+The Unity game is private. These commands run the standalone comparison and require the [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0).
 
 ```sh
 git clone https://github.com/brendanbobryk/dot-exe.git
 cd dot-exe
 dotnet run --project SplitComparison
 ```
-
-With the [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0), this runs a standalone C# comparison of [two routes through Firewall](Docs/firewall.md). The game is in private development.
 
 ## License
 
