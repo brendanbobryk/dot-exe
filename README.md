@@ -7,7 +7,7 @@ This project is a speedrunning game built with Unity and C#. Is it faster to fig
 
 ## Features
 
-- Race through Rooftop Relay, Foundry, and Firewall
+- Race through Rooftop Relay, Foundry, Firewall, Bypass, and Stack Trace
 - Play as the Ninja, Spellcaster, or Ranger
 - Slide under shutters, kick off walls, and pull yourself onto ledges
 - Break crates or defeat sentries to pick up Shield.exe

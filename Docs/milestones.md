@@ -4,7 +4,19 @@
 
 ## v0.2.0 — Level Expansion
 
-Planned. The next course, **Bypass**, will explore shortcuts and ways to recover after a missed jump. A fast route should take practice, and a mistake should still leave a path to the exit.
+Two new courses bring the alpha to five missions. You can race all five as the [Ninja, Spellcaster, or Ranger](classes.md). Earlier personal bests and ghosts carry over.
+
+### Bypass
+
+![The Spellcaster clears a service tunnel and launches a fireball in the turbine hall](bypass.gif)
+
+Each of the four crossings has a high catwalk and a tunnel below. Miss a jump and you can slide under the shutters, rejoin the upper path, and try the next shortcut. In two full-health test runs, taking every catwalk saved **1.475 seconds** over taking every tunnel.
+
+### Stack Trace
+
+![The Ranger kicks off the east wall and changes direction in the server tower](stack-trace.gif)
+
+Climb six switchbacks and kick between the walls of the last shaft to reach the roof. A clean test run took **55.558 seconds** without a single attack. After missing a landing and climbing back up, the same runner finished in **63.992 seconds**.
 
 ## v0.1.0 — First Playable Alpha
 
@@ -28,4 +40,4 @@ The exit sits 440 pixels above the starting floor. Take up to two steps on a wal
 
 Race your best run through the server hall. A shield can save a jump over a laser, but is it worth attacking to get one? [Compare two routes through Firewall](firewall.md).
 
-The previews use the game’s artwork and drawing code. The gameplay animation follows recorded test inputs. The iPhone version is still in development.
+The previews use the game’s artwork and drawing code. The gameplay animations follow scripted test inputs. The iPhone version is still in development.
