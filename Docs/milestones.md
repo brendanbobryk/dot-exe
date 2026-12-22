@@ -2,6 +2,12 @@
 
 [Back to DOT EXE](../README.md)
 
+## v0.3.0 — MonoGame and the First iPhone Playtest
+
+DOT EXE now runs on iPhone and Windows with MonoGame. The first iPhone playtest put the touch controls, pause menu, and music through a real run. Automated tests replayed all 30 combinations of course, class, and loadout. Every finish time and ghost matched the reference run.
+
+The four opening notes of **Cold Boot** set the pace in the terminal. Tap **Run.exe** and that melody returns in **Overclock** at 150 BPM. Retry a course and the beat keeps going.
+
 ## v0.2.0 — Level Expansion
 
 Two new courses bring the alpha to five missions. You can race all five as the [Ninja, Spellcaster, or Ranger](classes.md). Earlier personal bests and ghosts carry over.
@@ -20,7 +26,7 @@ Climb six switchbacks and kick between the walls of the last shaft to reach the 
 
 ## v0.1.0 — First Playable Alpha
 
-The first Unity Editor alpha introduced three courses and three [playable classes](classes.md). Each course tests a different part of a speedrun.
+The first alpha introduced three courses and three [playable classes](classes.md). Each course tests a different part of a speedrun.
 
 ### Rooftop Relay
 

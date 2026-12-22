@@ -23,7 +23,7 @@ The tool subtracts the original tick counts before rounding to milliseconds. Thi
 
 ## Compare your own runs
 
-With the [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0) installed, run these commands from the repository root.
+With the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) installed, run these commands from the repository root.
 
 ```sh
 dotnet run --project SplitComparison
